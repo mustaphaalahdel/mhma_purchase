@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mail_message_tree_custom" model="ir.ui.view">
+        <field name="name">mail.message.tree.custom</field>
+        <field name="model">mail.message</field>
+        <field name="arch" type="xml">
+            <tree limit="100">
+                <field name="subject"/>
+                <field name="model"/>
+                <field name="res_id"/>
+                <field name="subtype_id"/>
+                <field name="display_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mail_message_form_custom" model="ir.ui.view">
+        <field name="name">mail.message.form.custom</field>
+        <field name="model">mail.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="subject" />
+                        </group>
+                        <group>
+                            <field name="body" />
+                        </group>
+                    </group>
+                    <hr  />
+                    <group>
+                        <group>
+                            <field name="create_uid" />
+                            <field name="create_date" />
+                        </group>
+                        <group>
+                            <field name="write_uid" />
+                            <field name="write_date" />
+                        </group>
+                    </group>
+
+                    <group  string="Note" >
+                        <field name="body" placeholder="Note ..." nolabel="1" colspan="2" />
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mail_message" model="ir.actions.act_window">
+        <field name="name">Mail message</field>
+        <field name="res_model">mail.message</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids"
+            eval="[
+                (5, 0, 0),
+                (0, 0, {'sequence': 1, 'view_mode': 'tree', 'view_id': ref('view_mail_message_tree_custom')}),
+                (0, 0, {'sequence': 2, 'view_mode': 'form', 'view_id': ref('view_mail_message_form_custom')})
+            ]"
+        />
+
+    </record>
+    
+    
+
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_purchase_mhma"
+        name="Purchase MHMA"
+        parent="purchase.menu_purchase_root"
+        sequence="10" />
+
+    <menuitem
+        id="menu_purchase_mhma_report"
+        name="Reports"
+        parent="menu_purchase_mhma"
+        sequence="1" />
+
+    <menuitem
+        id="menu_purchase_order_line_detail"
+        name="Purchase Order Line Detail"
+        action="action_purchase_order_line_detail"
+        parent="menu_purchase_mhma_report"
+        sequence="1" />
+
+    <menuitem
+        id="menu_mail_message"
+        name="Mail Message"
+        action="action_mail_message"
+        parent="menu_purchase_mhma_report"
+        sequence="2" />
+
+
+</odoo>
